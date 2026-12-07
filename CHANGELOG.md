@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.2 - WebUI Data Bridge Fix
+- Fixed WebUI showing no data / "Connecting..." on WebUI bridges that return command output synchronously.
+- Added support for callback, promise, single-object, array, and JSON-string shell bridge responses.
+- Added a fast one-shot telemetry fallback, so live data appears even when the monitor snapshot is missing or stale.
+- Added a static `status.json` fallback for browser/static hosting, and removed device-specific test data from the package.
+- Added a WebUI Bridge Diagnostics card (System screen) with bridge name, data source, last update, and last error.
+- Profile changes and the Fast Charge Engine toggle now apply charging limits immediately.
+- Faster failure recovery: timed-out bridges fall back to the static snapshot and auto-retry after 60 seconds.
+
 ## v1.0.1 - Real Fast Charge Engine
 - Added opt-in Fast Charge Engine: real, bounded charging-limit control where the kernel exposes writable nodes.
 - Performance profile raises input/charge current only up to the kernel-advertised maximum (never above).

@@ -3,7 +3,7 @@
 **FAST CHARGING** is a universal Android charging optimization engine packaged as a Magisk / KernelSU / APatch module. It provides real hardware telemetry, intelligent monitoring profiles, battery safety awareness, and a premium AMOLED WebUI dashboard.
 
 > **Developer:** CJ7xGAMING  
-> **Version:** v1.0.1  
+> **Version:** v1.0.2  
 > **Module ID:** `cj7_fast_charging`  
 > **Platform:** Android 12–17 (API 31+)  
 > **Architecture:** ARM64 (arm64-v8a)
@@ -96,7 +96,7 @@ Optional Xiaomi/POCO compatibility is handled through dynamic interface detectio
 
 ## Installation
 
-1. Download the latest `FAST-CHARGING-v1.0.1.zip`.
+1. Download the latest `FAST-CHARGING-v1.0.2.zip`.
 2. Open your root manager (Magisk / KernelSU / APatch).
 3. Install/flash the ZIP as a module.
 4. Reboot your device.
@@ -238,6 +238,14 @@ For update notifications to work in Magisk/KernelSU/APatch:
 
 ## Troubleshooting
 
+### WebUI shows "--", "No data", or "Connecting..."
+1. Open the WebUI from the root manager (KernelSU / APatch / MMRL), not a plain browser. Live data needs a shell bridge.
+2. Go to **System → WebUI Bridge Diagnostics** and check **Shell Bridge**, **Data Source**, and **Last Error**.
+3. If the bridge is `None`, the page is showing only the packaged snapshot. Open it through the manager.
+4. Tap **Re-test Bridge** after granting root or updating the manager.
+5. If data is stale, make sure the monitor is running (`/data/adb/cj7_fast_charging/monitor.pid`) or reboot.
+
+
 ### Module installed but WebUI doesn't show
 - Confirm your root manager supports module WebUI.
 - Confirm the module is enabled and device was rebooted.
@@ -354,7 +362,7 @@ From the project parent directory:
 
 ```sh
 cd FAST-CHARGING
-zip -r9 ../FAST-CHARGING-v1.0.1.zip .
+zip -r9 ../FAST-CHARGING-v1.0.2.zip .
 ```
 
 ### Validation Checklist
@@ -379,7 +387,7 @@ Do not claim a specific fast-charging protocol is active unless your device expo
 **CJ7xGAMING**
 
 - Project: FAST CHARGING
-- Version: v1.0.1
+- Version: v1.0.2
 - Mission: Power. Stability. Protection.
 
 ---
